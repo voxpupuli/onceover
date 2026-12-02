@@ -624,6 +624,8 @@ As of Puppet 6.0 some resource types were removed from Puppet and repackaged as 
 
 Onceover now has the ability to remove that manual process for you by querying Github's API to determine which versions are in use by the version of the [puppet-agent package](https://github.com/puppetlabs/puppet-agent/tree/main/configs/components) you are testing against.
 
+For OpenVox 8 before 8.23.0, module versions come from the `OpenVoxProject/openvox-agent` repository. From 8.23.0 on, and for OpenVox 9, they come from the `packaging` directory in `OpenVoxProject/openvox`.
+
 This functionality is opt in, so to use it configure the following:
 
 ```yaml

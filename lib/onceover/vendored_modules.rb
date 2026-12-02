@@ -46,10 +46,13 @@ class Onceover
       #   control-repo/spec/vendored_modules/<component>-puppet_agent-<agent version>.json
       @manual_vendored_dir = File.join(@repo.spec_dir, 'vendored_modules')
 
-      # Get the entire file tree of the puppetlabs/puppet-agent repository
+      # OpenVox moved agent packaging into the main OpenVox repository starting from 8.23.0.
+      # openvox-agent repository has since been archived
+      repository = @puppet_version >= Gem::Version.new('8.23.0') ? 'OpenVoxProject/openvox' : 'OpenVoxProject/openvox-agent'
+      # Get the entire file tree of the packaging repository
       # https://docs.github.com/en/rest/git/trees?apiVersion=2022-11-28#get-a-tree
       puppet_agent_tree = query_or_cache(
-        "https://api.github.com/repos/OpenVoxProject/openvox-agent/git/trees/#{@puppet_version}",
+        "https://api.github.com/repos/#{repository}/git/trees/#{@puppet_version}",
         { recursive: true },
         component_cache('repo_tree'),
       )
@@ -160,6 +163,8 @@ class Onceover
       request = Net::HTTP::Get.new(uri.request_uri)
       request['Accept'] = 'application/vnd.github.raw+json'
       request['X-GitHub-Api-Version'] = '2022-11-28'
+      github_token = ENV.fetch('GITHUB_TOKEN', nil)
+      request['Authorization'] = "Bearer #{github_token}" if github_token && !github_token.empty?
       response = http.request(request)
 
       case response
