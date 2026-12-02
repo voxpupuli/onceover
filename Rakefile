@@ -11,12 +11,14 @@ def windows?
   !!File::ALT_SEPARATOR
 end
 
+Rake::Task['spec'].clear if Rake::Task.task_defined?('spec')
 RSpec::Core::RakeTask.new(:spec) do |t|
-  t.rspec_opts = '--pattern spec/onceover/**/*_spec.rb'
+  t.pattern = 'spec/onceover/**/*_spec.rb'
 end
 
+Rake::Task['acceptance'].clear if Rake::Task.task_defined?('acceptance')
 RSpec::Core::RakeTask.new(:acceptance) do |t|
-  t.rspec_opts = '--pattern spec/acceptance/**/*_spec.rb'
+  t.pattern = 'spec/acceptance/**/*_spec.rb'
 end
 
 # Cucumber task that intelligently skips test tagged with a minimum puppet
@@ -61,12 +63,6 @@ end
 task :fixtures do
   system 'git submodule init && git submodule update --recursive'
   raise "Couldn't clone controlrepo to fixtures directory" unless $?.success?
-end
-
-begin
-  require 'voxpupuli/test/rake'
-rescue LoadError
-  # the voxpupuli-test gem is optional
 end
 
 begin
