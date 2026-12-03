@@ -4,7 +4,7 @@ gemspec
 
 gem 'pry-coolline', '> 0.0', '< 1.0.0'
 
-gem 'openvox', ENV['PUPPET_VERSION'] || '~> 8'
+gem 'openvox', ENV['PUPPET_VERSION'] if ENV['PUPPET_VERSION']
 
 group :test do
   # Required for the final controlrepo tests
@@ -13,7 +13,7 @@ group :test do
 end
 
 group :development do
-  gem 'cucumber'
+  gem 'cucumber', '< 12'
   gem 'pry'
   gem 'rubocop'
   gem 'rubygems-tasks'

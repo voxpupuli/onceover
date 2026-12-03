@@ -23,6 +23,7 @@ jobs:
       - name: Run Rubocop
         run: bundle exec rake rubocop
   test:
+    name: test (${{ matrix.os }}, OpenVox ${{ matrix.puppet }}, Ruby ${{ matrix.ruby }})
     strategy:
       fail-fast: false
       matrix:
@@ -33,9 +34,12 @@ jobs:
           - ubuntu-24.04-arm
         puppet:
           - "~> 8.0"
+          - "~> 9.0"
         include:
           - puppet: "~> 8.0"
             ruby: 3.2
+          - puppet: "~> 9.0"
+            ruby: 4.0
 
     runs-on: ${{ matrix.os }}
     steps:
@@ -53,6 +57,7 @@ jobs:
         run: Set-ItemProperty 'HKLM:\System\CurrentControlSet\Control\FileSystem' -Name 'LongPathsEnabled' -value 1
       - env:
           PUPPET_VERSION: ${{ matrix.puppet }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bundle exec rake full_tests
 
   tests:
