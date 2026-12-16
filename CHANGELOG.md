@@ -1,5 +1,28 @@
 # Changelog
 
+## [v6.0.0](https://github.com/voxpupuli/onceover/tree/v6.0.0) (2026-12-16)
+
+[Full Changelog](https://github.com/voxpupuli/onceover/compare/v5.0.2...v6.0.0)
+
+**Implemented enhancements:**
+
+- Fail fast option for spec runs [\#305](https://github.com/voxpupuli/onceover/issues/305)
+- build gem in strict mode [\#346](https://github.com/voxpupuli/onceover/pull/346) ([bastelfreak](https://github.com/bastelfreak))
+
+**Closed issues:**
+
+- readme example link broken [\#371](https://github.com/voxpupuli/onceover/issues/371)
+- Versionomy doesn't support patch versions of style -0-1 [\#324](https://github.com/voxpupuli/onceover/issues/324)
+
+**Merged pull requests:**
+
+- allow OpenVox 8 and 9 [\#397](https://github.com/voxpupuli/onceover/pull/397) ([corporate-gadfly](https://github.com/corporate-gadfly))
+- add remark about parent context being needed for custom specs [\#394](https://github.com/voxpupuli/onceover/pull/394) ([jessereynolds](https://github.com/jessereynolds))
+- build\(deps\): update rspec-puppet requirement from ~\> 5.0 to \>= 5, \< 7 [\#391](https://github.com/voxpupuli/onceover/pull/391) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps-dev\): update github\_changelog\_generator requirement from ~\> 1.16.4 to ~\> 1.18 [\#383](https://github.com/voxpupuli/onceover/pull/383) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): update voxpupuli-test requirement from ~\> 13.0 to \>= 13, \< 15 [\#381](https://github.com/voxpupuli/onceover/pull/381) ([dependabot[bot]](https://github.com/apps/dependabot))
+- fix: replaced broken link with archive.org's way-back-machine [\#372](https://github.com/voxpupuli/onceover/pull/372) ([marcusdots](https://github.com/marcusdots))
+
 ## [v5.0.2](https://github.com/voxpupuli/onceover/tree/v5.0.2) (2025-10-10)
 
 [Full Changelog](https://github.com/voxpupuli/onceover/compare/v5.0.1...v5.0.2)
@@ -1042,7 +1065,7 @@
 
 ## [1.1.1](https://github.com/voxpupuli/onceover/tree/1.1.1) (2015-11-10)
 
-[Full Changelog](https://github.com/voxpupuli/onceover/compare/v1.1.0...1.1.1)
+[Full Changelog](https://github.com/voxpupuli/onceover/compare/1.1.0...1.1.1)
 
 ## [v1.1.0](https://github.com/voxpupuli/onceover/tree/v1.1.0) (2015-11-06)
 
