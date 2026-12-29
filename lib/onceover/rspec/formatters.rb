@@ -81,8 +81,12 @@ class OnceoverFormatter
   # This method takes a notification and formats it into a hash that can be
   # printed easily
   def extract_failures notification
-    # Group by role
-    grouped = notification.failed_examples.group_by { |e| e.metadata[:example_group][:parent_example_group][:description]}
+    # Group by role. Custom specs can have examples directly in the top level
+    # group, which has no parent
+    grouped = notification.failed_examples.group_by do |e|
+      group = e.metadata[:example_group]
+      (group[:parent_example_group] || group)[:description]
+    end
 
     # Further group by error
     grouped.each do |role, failures|
@@ -105,11 +109,12 @@ class OnceoverFormatter
     # of the data as it should be the same
     metadata          = fails[0].metadata
     raw_error         = metadata[:execution_result].exception.to_s
-    factsets          = fails.map { |f| f.metadata[:example_group][:description].gsub('using fact set ','') }
+    # Custom specs do not have to use a factset
+    factsets          = fails.filter_map { |f| f.metadata[:example_group][:description][/\Ausing fact set (.*)/, 1] }
     results           = parse_errors(raw_error)
     # Add the details of the factsets tio each result
     results.map do |r|
-      r[:factsets] = factsets
+      r[:factsets] = factsets unless factsets.empty?
       r
     end
   end
